@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workout Rep Counter</title>
+<style>
+body{font-family:Arial;background:#f0fdf4;padding:25px}
+main{max-width:480px;margin:auto;background:white;padding:25px;border-radius:12px}
+input,button{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
+button{background:#15803d;color:white;border:0;cursor:pointer}
+.stat{background:#dcfce7;padding:15px;margin:10px 0;border-radius:8px}
+li{padding:12px;background:#f0fdf4;margin:8px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Workout Rep Counter</h1>
+<input id="exercise" placeholder="Exercise name">
+<input id="reps" type="number" min="1" step="1" placeholder="Repetitions">
+<button id="add">Log Workout Set</button>
+<div class="stat">
+<h3 id="sets">Total Sets: 0</h3>
+<h3 id="total">Total Repetitions: 0</h3>
+</div>
+<h3>Workout History</h3>
+<ul id="list"></ul>
+</main>
+<script>
+const exercise=document.getElementById("exercise");
+const reps=document.getElementById("reps");
+const list=document.getElementById("list");
+const sets=document.getElementById("sets");
+const total=document.getElementById("total");
+
+let workouts=JSON.parse(localStorage.getItem("workoutLogs")||"[]");
+
+function save(){
+localStorage.setItem("workoutLogs",JSON.stringify(workouts));
+render();
+}
+function render(){
+list.innerHTML="";
+let count=0;
+workouts.forEach((item,index)=>{
+count+=item.reps;
+const li=document.createElement("li");
+li.textContent=item.exercise+" — "+item.reps+" reps";
+const del=document.createElement("button");
+del.textContent="Delete";
+del.onclick=()=>{
+workouts.splice(index,1);
+save();
+};
+li.append(del);
+list.append(li);
+});
+sets.textContent="Total Sets: "+workouts.length;
+total.textContent="Total Repetitions: "+count;
+}
+document.getElementById("add").onclick=()=>{
+const name=exercise.value.trim();
+const value=Number(reps.value);
+if(!name||reps.value===""||!Number.isInteger(value)||value<1){
+alert("Enter an exercise and valid repetition count.");
+return;
+}
+workouts.push({exercise:name,reps:value});
+exercise.value="";
+reps.value="";
+save();
+};
+render();
+</script>
+</main>
+</body>
+</html>
