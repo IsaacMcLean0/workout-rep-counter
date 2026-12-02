@@ -1,1 +1,12 @@
-# workout-rep-counter
+# Workout Rep Counter
+
+A simple tool for tracking workout repetitions.
+
+## Features
+- Record workout repetitions
+- Set repetition goals
+- Track exercise progress
+- View workout counts
+
+## Purpose
+To help users monitor exercise activities.
