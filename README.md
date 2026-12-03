@@ -10,3 +10,5 @@ A simple tool for tracking workout repetitions.
 
 ## Purpose
 To help users monitor exercise activities.
+## Usage
+Record completed exercise repetitions and monitor your workout progress.
