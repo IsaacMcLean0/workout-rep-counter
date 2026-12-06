@@ -12,3 +12,6 @@ A simple tool for tracking workout repetitions.
 To help users monitor exercise activities.
 ## Usage
 Record completed exercise repetitions and monitor your workout progress.
+## Key Benefits
+- Organized workout records
+- Easier repetition tracking
