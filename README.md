@@ -15,3 +15,5 @@ Record completed exercise repetitions and monitor your workout progress.
 ## Key Benefits
 - Organized workout records
 - Easier repetition tracking
+## Future Improvements
+- Add workout set tracking.
