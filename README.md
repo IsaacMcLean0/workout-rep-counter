@@ -17,3 +17,5 @@ Record completed exercise repetitions and monitor your workout progress.
 - Easier repetition tracking
 ## Future Improvements
 - Add workout set tracking.
+## Usage Tips
+Record completed repetitions accurately.
